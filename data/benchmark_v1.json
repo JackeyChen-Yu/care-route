@@ -1,0 +1,3365 @@
+{
+  "suite": "care-route-xj09-combined-v1",
+  "tools": [
+    {
+      "id": "order_status",
+      "name": "Order Status",
+      "category": "orders",
+      "description": "Read the merchant's processing or fulfillment status for a placed order.",
+      "applicable_when": [
+        "The customer wants the merchant's processing stage of an existing order."
+      ],
+      "not_applicable_when": [
+        "A carrier scan, delivery estimate or payment transaction is the requested status."
+      ]
+    },
+    {
+      "id": "order_details",
+      "name": "Order Details",
+      "category": "orders",
+      "description": "Read the item lines, quantities, and prices recorded for an existing order.",
+      "applicable_when": [
+        "The request is to see the items, quantities or line prices on one existing order."
+      ],
+      "not_applicable_when": [
+        "The request is to list separate orders or change an order line."
+      ]
+    },
+    {
+      "id": "change_order_quantity",
+      "name": "Change Order Quantity",
+      "category": "orders",
+      "description": "Change the quantity of an existing line item on an order before fulfillment.",
+      "applicable_when": [
+        "The customer wants to adjust the number of units of an item already on an order before fulfillment."
+      ],
+      "not_applicable_when": [
+        "The request replaces the product or variant, or cancels the entire order."
+      ]
+    },
+    {
+      "id": "cancel_order",
+      "name": "Cancel Order",
+      "category": "orders",
+      "description": "Cancel an entire placed order before fulfillment.",
+      "applicable_when": [
+        "The customer wants to cancel a whole order that has not been fulfilled."
+      ],
+      "not_applicable_when": [
+        "The customer is checking a cancellation already requested or changing only an item quantity."
+      ]
+    },
+    {
+      "id": "cancel_order_status",
+      "name": "Order Cancellation Status",
+      "category": "orders",
+      "description": "Check the status of a previously submitted order cancellation request.",
+      "applicable_when": [
+        "The request is about the outcome or progress of an existing cancellation request."
+      ],
+      "not_applicable_when": [
+        "The customer wants to initiate a new order cancellation."
+      ]
+    },
+    {
+      "id": "order_history",
+      "name": "Order History",
+      "category": "orders",
+      "description": "List older orders placed through a customer's store account.",
+      "applicable_when": [
+        "The customer wants a list of prior orders on their store account."
+      ],
+      "not_applicable_when": [
+        "The customer needs item lines or fulfillment status for one order."
+      ]
+    },
+    {
+      "id": "download_invoice",
+      "name": "Download Invoice",
+      "category": "orders",
+      "description": "Get the merchant's tax invoice for a specific existing order.",
+      "applicable_when": [
+        "The customer needs the merchant's tax invoice for an existing order."
+      ],
+      "not_applicable_when": [
+        "The customer wants proof of a specific payment transaction or edits to an issued invoice."
+      ]
+    },
+    {
+      "id": "apply_order_coupon",
+      "name": "Apply Order Coupon",
+      "category": "orders",
+      "description": "Apply an eligible promotion code to a placed order still open for editing.",
+      "applicable_when": [
+        "An eligible promotion should be attached to an editable existing order."
+      ],
+      "not_applicable_when": [
+        "The request removes a promotion or changes an order that is no longer editable."
+      ]
+    },
+    {
+      "id": "track_shipment",
+      "name": "Track Shipment",
+      "category": "shipping",
+      "description": "Read carrier scans and the current location of a parcel sent to the customer.",
+      "applicable_when": [
+        "The request is for carrier scan history or the location of a parcel sent to the customer."
+      ],
+      "not_applicable_when": [
+        "The request is about a return parcel, a future delivery estimate or delivery evidence."
+      ]
+    },
+    {
+      "id": "shipment_eta",
+      "name": "Shipment Delivery Estimate",
+      "category": "shipping",
+      "description": "Read the predicted delivery date or time window for a parcel.",
+      "applicable_when": [
+        "The request is for a carrier's predicted arrival date or time window."
+      ],
+      "not_applicable_when": [
+        "The customer wants to reschedule delivery, locate the parcel now or obtain delivery proof."
+      ]
+    },
+    {
+      "id": "change_order_shipping_address",
+      "name": "Change Order Shipping Address",
+      "category": "shipping",
+      "description": "Update the shipping destination for a specific order that has not shipped.",
+      "applicable_when": [
+        "The customer wants to change the destination of a specific order before shipment."
+      ],
+      "not_applicable_when": [
+        "The request is for a saved address on the account or rerouting a parcel already dispatched."
+      ]
+    },
+    {
+      "id": "proof_of_delivery",
+      "name": "Proof of Delivery",
+      "category": "shipping",
+      "description": "Get carrier evidence for a delivered parcel such as its delivery photo or signature.",
+      "applicable_when": [
+        "The customer wants a delivery signature, photo or other carrier evidence of handover."
+      ],
+      "not_applicable_when": [
+        "The customer only wants the current scan, estimated arrival or another attempt."
+      ]
+    },
+    {
+      "id": "schedule_redelivery",
+      "name": "Schedule Redelivery",
+      "category": "shipping",
+      "description": "Arrange another delivery attempt after a carrier missed or failed a delivery.",
+      "applicable_when": [
+        "The carrier has already attempted delivery and the customer wants another attempt."
+      ],
+      "not_applicable_when": [
+        "The request is to change a first delivery or simply check an estimated arrival date."
+      ]
+    },
+    {
+      "id": "change_shipping_speed",
+      "name": "Change Shipping Speed",
+      "category": "shipping",
+      "description": "Change the delivery service level on an existing unshipped order.",
+      "applicable_when": [
+        "The customer wants a different shipping service for an existing unshipped order."
+      ],
+      "not_applicable_when": [
+        "The customer wants a shipping-cost estimate before ordering or a specific arrival appointment."
+      ]
+    },
+    {
+      "id": "get_shipping_quote",
+      "name": "Shipping Cost Quote",
+      "category": "shipping",
+      "description": "Estimate shipping fees for a prospective cart and destination before an order is placed.",
+      "applicable_when": [
+        "The customer wants an estimate of shipping charges for a cart before placing an order."
+      ],
+      "not_applicable_when": [
+        "The request is to change an existing order's service or check an existing shipment's arrival."
+      ]
+    },
+    {
+      "id": "list_payment_methods",
+      "name": "List Payment Methods",
+      "category": "payments",
+      "description": "List payment instruments already saved in the customer's store account.",
+      "applicable_when": [
+        "The customer wants to see the payment instruments saved in their account."
+      ],
+      "not_applicable_when": [
+        "The request is to edit a saved instrument or check whether an order charge succeeded."
+      ]
+    },
+    {
+      "id": "add_payment_method",
+      "name": "Add Payment Method",
+      "category": "payments",
+      "description": "Add a new card or payment instrument to the customer's saved payment methods.",
+      "applicable_when": [
+        "The customer wants to save a new payment instrument to their account."
+      ],
+      "not_applicable_when": [
+        "The request is to change the default among existing instruments or rerun a declined charge."
+      ]
+    },
+    {
+      "id": "remove_payment_method",
+      "name": "Remove Payment Method",
+      "category": "payments",
+      "description": "Delete an existing payment instrument from the customer's store account.",
+      "applicable_when": [
+        "The customer wants to remove a saved payment instrument from their account."
+      ],
+      "not_applicable_when": [
+        "The request is to reverse a transaction or switch which saved instrument is the default."
+      ]
+    },
+    {
+      "id": "payment_status",
+      "name": "Payment Transaction Status",
+      "category": "payments",
+      "description": "Check whether a specific store payment transaction is pending, settled, or declined.",
+      "applicable_when": [
+        "The customer wants the state of a particular store payment transaction."
+      ],
+      "not_applicable_when": [
+        "The request is to rerun payment, get a transaction receipt or list saved cards."
+      ]
+    },
+    {
+      "id": "retry_payment",
+      "name": "Retry Failed Payment",
+      "category": "payments",
+      "description": "Retry a failed or declined payment on an existing order.",
+      "applicable_when": [
+        "The customer wants to retry a failed payment on an existing order."
+      ],
+      "not_applicable_when": [
+        "The customer only wants the payment status, or wants to split the payment."
+      ]
+    },
+    {
+      "id": "download_payment_receipt",
+      "name": "Download Payment Receipt",
+      "category": "payments",
+      "description": "Get the receipt documenting a completed payment transaction.",
+      "applicable_when": [
+        "The request is for a receipt showing a settled transaction."
+      ],
+      "not_applicable_when": [
+        "The customer wants an order-level tax invoice or the status of an unsettled transaction."
+      ]
+    },
+    {
+      "id": "gift_card_balance",
+      "name": "Gift Card Balance",
+      "category": "payments",
+      "description": "Read the remaining available balance on a store gift card.",
+      "applicable_when": [
+        "The customer wants the remaining spendable amount on a store gift card."
+      ],
+      "not_applicable_when": [
+        "The request is to issue, replace, transfer or cash out a gift card."
+      ]
+    },
+    {
+      "id": "request_refund",
+      "name": "Request Refund",
+      "category": "refunds",
+      "description": "Submit a new refund request for an eligible purchased item or charge.",
+      "applicable_when": [
+        "The customer wants to submit a new request to recover payment for an eligible purchase or charge."
+      ],
+      "not_applicable_when": [
+        "The request is to check or withdraw an existing refund, or arrange a product exchange."
+      ]
+    },
+    {
+      "id": "refund_status",
+      "name": "Refund Status",
+      "category": "refunds",
+      "description": "Read the status of an existing refund request.",
+      "applicable_when": [
+        "The customer wants progress or outcome information about an existing refund request."
+      ],
+      "not_applicable_when": [
+        "The customer wants to open or withdraw a refund request."
+      ]
+    },
+    {
+      "id": "withdraw_refund",
+      "name": "Withdraw Refund Request",
+      "category": "refunds",
+      "description": "Withdraw a previously submitted refund request while it is open.",
+      "applicable_when": [
+        "The customer wants to withdraw a refund request that is still open."
+      ],
+      "not_applicable_when": [
+        "The request is to cancel an order, reverse a completed refund or ask for an update."
+      ]
+    },
+    {
+      "id": "check_return_eligibility",
+      "name": "Check Return Eligibility",
+      "category": "refunds",
+      "description": "Check whether an item from an order qualifies to be returned under store policy.",
+      "applicable_when": [
+        "The customer wants to know whether a purchased item qualifies for a return."
+      ],
+      "not_applicable_when": [
+        "The request is to generate a label, track a return parcel or initiate a refund."
+      ]
+    },
+    {
+      "id": "create_return_label",
+      "name": "Create Return Label",
+      "category": "refunds",
+      "description": "Generate a return shipping label for an approved product return.",
+      "applicable_when": [
+        "The customer wants a return shipping label for a return that is already approved."
+      ],
+      "not_applicable_when": [
+        "The request is to check return eligibility, track a mailed return or request approval."
+      ]
+    },
+    {
+      "id": "track_return_shipment",
+      "name": "Track Return Shipment",
+      "category": "refunds",
+      "description": "Read carrier progress for an item being shipped back to the merchant.",
+      "applicable_when": [
+        "The customer wants carrier progress for a parcel traveling back to the merchant."
+      ],
+      "not_applicable_when": [
+        "The request is about an outbound customer delivery or the state of a refund claim."
+      ]
+    },
+    {
+      "id": "search_products",
+      "name": "Search Products",
+      "category": "products",
+      "description": "Find products in the store catalog by keywords or attributes.",
+      "applicable_when": [
+        "The customer wants product discovery across the catalog by keyword or attributes."
+      ],
+      "not_applicable_when": [
+        "The request is about stock, specifications or a comparison of already identified products."
+      ]
+    },
+    {
+      "id": "product_details",
+      "name": "Product Details",
+      "category": "products",
+      "description": "Read specifications, features, and care information for a known product.",
+      "applicable_when": [
+        "The customer wants specifications, features or care information for one identified product."
+      ],
+      "not_applicable_when": [
+        "The request compares two named products or asks about current stock."
+      ]
+    },
+    {
+      "id": "check_product_stock",
+      "name": "Check Product Stock",
+      "category": "products",
+      "description": "Check current purchasable stock for a particular product variant.",
+      "applicable_when": [
+        "The customer wants to know whether a specified variant is currently available to buy."
+      ],
+      "not_applicable_when": [
+        "The request asks to hold inventory or receive a notification after restock."
+      ]
+    },
+    {
+      "id": "reserve_inventory",
+      "name": "Reserve Inventory",
+      "category": "products",
+      "description": "Place a temporary hold on available stock for a specific product variant.",
+      "applicable_when": [
+        "The customer wants a temporary hold on available units of a specific variant."
+      ],
+      "not_applicable_when": [
+        "The customer only wants a stock check or asks to be notified after an unavailable item returns."
+      ]
+    },
+    {
+      "id": "subscribe_restock",
+      "name": "Subscribe to Restock Alert",
+      "category": "products",
+      "description": "Subscribe to a notification when an unavailable product variant returns to stock.",
+      "applicable_when": [
+        "The customer wants a future notification when an unavailable variant becomes available."
+      ],
+      "not_applicable_when": [
+        "The request is for a current stock check or an immediate hold on existing stock."
+      ]
+    },
+    {
+      "id": "compare_products",
+      "name": "Compare Products",
+      "category": "products",
+      "description": "Show a side-by-side comparison of two known store products.",
+      "applicable_when": [
+        "The customer wants a side-by-side comparison of two identified catalog products."
+      ],
+      "not_applicable_when": [
+        "The request is for a single item's details or broad product discovery."
+      ]
+    },
+    {
+      "id": "change_account_address",
+      "name": "Change Account Address",
+      "category": "accounts",
+      "description": "Change the default address saved for future orders in a customer's account.",
+      "applicable_when": [
+        "The customer wants to update the saved default address for future purchases."
+      ],
+      "not_applicable_when": [
+        "The request concerns the delivery destination of an order already placed."
+      ]
+    },
+    {
+      "id": "update_account_email",
+      "name": "Update Account Email",
+      "category": "accounts",
+      "description": "Change the email address used by the customer's store account.",
+      "applicable_when": [
+        "The customer wants to change the email associated with the store account."
+      ],
+      "not_applicable_when": [
+        "The request is to change one order's contact email, reset a password or manage mailing subscriptions."
+      ]
+    },
+    {
+      "id": "request_password_reset",
+      "name": "Request Password Reset",
+      "category": "accounts",
+      "description": "Send password-reset instructions to the store account's registered contact.",
+      "applicable_when": [
+        "The customer wants password-reset instructions sent to their registered contact."
+      ],
+      "not_applicable_when": [
+        "The request changes account contact information or sign-in security settings."
+      ]
+    },
+    {
+      "id": "loyalty_points_balance",
+      "name": "Loyalty Points Balance",
+      "category": "accounts",
+      "description": "Read current available rewards points on a customer's loyalty account.",
+      "applicable_when": [
+        "The customer wants the available rewards-point balance."
+      ],
+      "not_applicable_when": [
+        "The request is to spend, transfer or earn points."
+      ]
+    },
+    {
+      "id": "redeem_loyalty_points",
+      "name": "Redeem Loyalty Points",
+      "category": "accounts",
+      "description": "Exchange a specified number of available loyalty points for store rewards.",
+      "applicable_when": [
+        "The customer wants to spend a specified points amount on a store reward."
+      ],
+      "not_applicable_when": [
+        "The request is to check the balance or transfer points to another member."
+      ]
+    },
+    {
+      "id": "update_marketing_preferences",
+      "name": "Update Marketing Preferences",
+      "category": "accounts",
+      "description": "Change the customer's subscriptions to store marketing email or messages.",
+      "applicable_when": [
+        "The customer wants to change subscriptions to store marketing messages."
+      ],
+      "not_applicable_when": [
+        "The request changes the login email or an order-specific notification."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "merchant_fulfillment_vs_carrier_tracking",
+      "tool_ids": [
+        "order_status",
+        "track_shipment"
+      ]
+    },
+    {
+      "id": "adjust_vs_cancel_vs_check_cancellation",
+      "tool_ids": [
+        "change_order_quantity",
+        "cancel_order",
+        "cancel_order_status"
+      ]
+    },
+    {
+      "id": "ordered_items_vs_order_list",
+      "tool_ids": [
+        "order_details",
+        "order_history"
+      ]
+    },
+    {
+      "id": "tax_invoice_vs_transaction_receipt",
+      "tool_ids": [
+        "download_invoice",
+        "download_payment_receipt"
+      ]
+    },
+    {
+      "id": "account_default_vs_existing_shipment_address",
+      "tool_ids": [
+        "change_account_address",
+        "change_order_shipping_address"
+      ]
+    },
+    {
+      "id": "carrier_forecast_vs_delivery_evidence",
+      "tool_ids": [
+        "shipment_eta",
+        "proof_of_delivery"
+      ]
+    },
+    {
+      "id": "saved_payment_methods_vs_transaction_operations",
+      "tool_ids": [
+        "list_payment_methods",
+        "payment_status",
+        "retry_payment"
+      ]
+    },
+    {
+      "id": "new_vs_existing_refund_requests",
+      "tool_ids": [
+        "request_refund",
+        "refund_status",
+        "withdraw_refund"
+      ]
+    },
+    {
+      "id": "return_policy_vs_label_vs_return_tracking",
+      "tool_ids": [
+        "check_return_eligibility",
+        "create_return_label",
+        "track_return_shipment"
+      ]
+    },
+    {
+      "id": "check_vs_hold_vs_notify_stock",
+      "tool_ids": [
+        "check_product_stock",
+        "reserve_inventory",
+        "subscribe_restock"
+      ]
+    },
+    {
+      "id": "balance_vs_redeem_points",
+      "tool_ids": [
+        "loyalty_points_balance",
+        "redeem_loyalty_points"
+      ]
+    }
+  ],
+  "dev": [
+    {
+      "id": "dev_0001",
+      "query": "Can I see the courier photo for parcel Q89?",
+      "gold_tool_id": "proof_of_delivery",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0002",
+      "query": "Rebook the attempted delivery of parcel PR37 for Monday.",
+      "gold_tool_id": "schedule_redelivery",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0003",
+      "query": "Apply code SPRING10 to my open order N1.",
+      "gold_tool_id": "apply_order_coupon",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0004",
+      "query": "Change my account email to my new address.",
+      "gold_tool_id": "update_account_email",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0005",
+      "query": "Did payment transaction FT30 go through?",
+      "gold_tool_id": "payment_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0006",
+      "query": "Am I still within the return period for the coat on order X91?",
+      "gold_tool_id": "check_return_eligibility",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0007",
+      "query": "Use Sample Address 1 as the default address in my account for future orders.",
+      "gold_tool_id": "change_account_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0008",
+      "query": "What is the estimated delivery date for shipment R22?",
+      "gold_tool_id": "shipment_eta",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0009",
+      "query": "How much credit is left on gift card G31?",
+      "gold_tool_id": "gift_card_balance",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0010",
+      "query": "Save a new Mastercard to my account.",
+      "gold_tool_id": "add_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0011",
+      "query": "Order P14 has not been fulfilled. Set the quantity of the lamp already on it to two.",
+      "gold_tool_id": "change_order_quantity",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0012",
+      "query": "Is the green raincoat in medium in stock right now?",
+      "gold_tool_id": "check_product_stock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0013",
+      "query": "Retry the declined payment on order B63.",
+      "gold_tool_id": "retry_payment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0014",
+      "query": "What are the dimensions of product SKU-773?",
+      "gold_tool_id": "product_details",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0015",
+      "query": "Show purchases from my account over the past six months.",
+      "gold_tool_id": "order_history",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0016",
+      "query": "Remove my expired debit card from the store wallet.",
+      "gold_tool_id": "remove_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0017",
+      "query": "List the items and quantities in order TK11.",
+      "gold_tool_id": "order_details",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0018",
+      "query": "Can you transfer the balance from my store gift card to my checking account?",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0019",
+      "query": "Where was tracking number XA24 most recently scanned?",
+      "gold_tool_id": "track_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0020",
+      "query": "Find small black umbrellas in this shop's catalog.",
+      "gold_tool_id": "search_products",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0021",
+      "query": "Create a postage label for approved return A70.",
+      "gold_tool_id": "create_return_label",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0022",
+      "query": "Please cancel my unfulfilled order L72.",
+      "gold_tool_id": "cancel_order",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0023",
+      "query": "Which cards do I have saved with the store?",
+      "gold_tool_id": "list_payment_methods",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0024",
+      "query": "Is the shop still preparing order GH19?",
+      "gold_tool_id": "order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0025",
+      "query": "Download the receipt for paid transaction R19.",
+      "gold_tool_id": "download_payment_receipt",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0026",
+      "query": "Send unshipped order PL3 to Sample Address 2 instead.",
+      "gold_tool_id": "change_order_shipping_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0027",
+      "query": "Tell me when the sold-out olive backpack comes back.",
+      "gold_tool_id": "subscribe_restock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0028",
+      "query": "Redeem 500 loyalty points for a shop reward.",
+      "gold_tool_id": "redeem_loyalty_points",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0029",
+      "query": "Delete my store account and erase the profile permanently.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0030",
+      "query": "Hold a pair of the small navy gloves for me until checkout.",
+      "gold_tool_id": "reserve_inventory",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0031",
+      "query": "Where is the box I mailed back under return RMA39?",
+      "gold_tool_id": "track_return_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0032",
+      "query": "How many reward points do I have to spend?",
+      "gold_tool_id": "loyalty_points_balance",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0033",
+      "query": "What would standard shipping cost for my cart to 10001?",
+      "gold_tool_id": "get_shipping_quote",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0034",
+      "query": "Has refund case RR39 been approved yet?",
+      "gold_tool_id": "refund_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0035",
+      "query": "Get the tax invoice for order L81.",
+      "gold_tool_id": "download_invoice",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0036",
+      "query": "Upgrade shipping on unshipped order V5 to express.",
+      "gold_tool_id": "change_shipping_speed",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0037",
+      "query": "Send a password-reset link to my registered inbox.",
+      "gold_tool_id": "request_password_reset",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0038",
+      "query": "Please start a refund request for the defective watch I bought.",
+      "gold_tool_id": "request_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0039",
+      "query": "Change the color of a shirt on an order that's already been placed.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    },
+    {
+      "id": "dev_0040",
+      "query": "Reserve a table for two at the Thai restaurant downtown.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false
+    }
+  ],
+  "queries": [
+    {
+      "id": "test_0001",
+      "query": "Get the transaction receipt from when my payment settled yesterday.",
+      "gold_tool_id": "download_payment_receipt",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0002",
+      "query": "My accountant needs the official tax document for the standing-desk purchase.",
+      "gold_tool_id": "download_invoice",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0003",
+      "query": "Void the pending order for the folding table. I no longer want any of it.",
+      "gold_tool_id": "cancel_order",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0004",
+      "query": "Do you still have size 40 of sandal SKU P21 available to buy?",
+      "gold_tool_id": "check_product_stock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0005",
+      "query": "Transfer my rewards points to another shopper's membership.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0006",
+      "query": "Turn off the security code for signing into my store account.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0007",
+      "query": "Show the differences between the R2 and R4 kitchen mixers side by side.",
+      "gold_tool_id": "compare_products",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0008",
+      "query": "A missed-delivery card is on my door. Arrange for the courier to try again.",
+      "gold_tool_id": "schedule_redelivery",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0009",
+      "query": "Yesterday I asked to void the patio-set order. Is that request still open?",
+      "gold_tool_id": "cancel_order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0010",
+      "query": "I want to add my replacement debit card to the store wallet.",
+      "gold_tool_id": "add_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0011",
+      "query": "Could the shop increase the quantity of the pencil set on my unfulfilled order to five?",
+      "gold_tool_id": "change_order_quantity",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0012",
+      "query": "Tracking for a parcel on its way to me stopped updating after it left the depot. Pull the newest carrier scan for parcel 8425.",
+      "gold_tool_id": "track_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0013",
+      "query": "How many chair cushions were on order A53?",
+      "gold_tool_id": "order_details",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0014",
+      "query": "Make a fresh attempt to collect payment for the order whose charge failed.",
+      "gold_tool_id": "retry_payment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0015",
+      "query": "Find out whether the store received payment for order RL48.",
+      "gold_tool_id": "payment_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0016",
+      "query": "The warehouse hasn't shipped order HH9. Send it to my office at Sample Address 3 instead.",
+      "gold_tool_id": "change_order_shipping_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0017",
+      "query": "Tell me the drum capacity of washer model W5 in your catalog.",
+      "gold_tool_id": "product_details",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0018",
+      "query": "Check the balance in my store's loyalty program account.",
+      "gold_tool_id": "loyalty_points_balance",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0019",
+      "query": "The courier collected my purchase from the seller yesterday. Which city is the parcel in now?",
+      "gold_tool_id": "track_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0020",
+      "query": "I haven't checked out. How much would it cost to ship my basket to Dublin?",
+      "gold_tool_id": "get_shipping_quote",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0021",
+      "query": "Look up the courier scans for the return parcel containing my charger.",
+      "gold_tool_id": "track_return_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0022",
+      "query": "I'd like to remove the voucher already applied to my unshipped order.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0023",
+      "query": "I placed purchase K50 by mistake. Stop the whole order before it is packed.",
+      "gold_tool_id": "cancel_order",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0024",
+      "query": "Correct the company tax ID printed on the tax invoice that was already issued.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0025",
+      "query": "I used part of a gift card last week. What amount is still available?",
+      "gold_tool_id": "gift_card_balance",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0026",
+      "query": "List my saved cards and wallets without making any changes.",
+      "gold_tool_id": "list_payment_methods",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0027",
+      "query": "Switch the awaiting-dispatch order A40 from express to economy shipping.",
+      "gold_tool_id": "change_shipping_speed",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0028",
+      "query": "Has the warehouse finished preparing order K50?",
+      "gold_tool_id": "order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0029",
+      "query": "Merge my separate orders into one package before dispatch.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0030",
+      "query": "The warehouse hasn't started fulfilling order J85. Increase the quantity of the sock pack already listed to three.",
+      "gold_tool_id": "change_order_quantity",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0031",
+      "query": "Which features distinguish product SK-12 from SK-15? Display both together.",
+      "gold_tool_id": "compare_products",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0032",
+      "query": "Use 200 of my rewards points to claim merchandise credit.",
+      "gold_tool_id": "redeem_loyalty_points",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0033",
+      "query": "Estimate postage to Toronto for the two items in my cart.",
+      "gold_tool_id": "get_shipping_quote",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0034",
+      "query": "Show me backpacks with padded laptop compartments sold here.",
+      "gold_tool_id": "search_products",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0035",
+      "query": "My parcel LM14 was delayed yesterday and I need to be home for it. What delivery date is the carrier now predicting?",
+      "gold_tool_id": "shipment_eta",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0036",
+      "query": "The parcel has left the warehouse. Ask the carrier to divert it to my neighbour's address.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0037",
+      "query": "Was transaction TX47 declined at checkout?",
+      "gold_tool_id": "payment_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0038",
+      "query": "Pull up the item breakdown of the order I placed last Friday.",
+      "gold_tool_id": "order_details",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0039",
+      "query": "Find out what happened to cancellation case CANCEL-57.",
+      "gold_tool_id": "cancel_order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0040",
+      "query": "Cancel refund request R64 before the refund is issued.",
+      "gold_tool_id": "withdraw_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0041",
+      "query": "I want my money back for the broken coffee grinder. Open a refund claim.",
+      "gold_tool_id": "request_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0042",
+      "query": "Show me who signed for delivered package CT07.",
+      "gold_tool_id": "proof_of_delivery",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0043",
+      "query": "When should I expect the driver based on the predicted arrival window?",
+      "gold_tool_id": "shipment_eta",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0044",
+      "query": "Calculate how many calories are in a homemade cheeseburger.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0045",
+      "query": "Sell my used mobile phone to the store through a trade-in.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0046",
+      "query": "Did the merchant process reimbursement RF80 after Tuesday?",
+      "gold_tool_id": "refund_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0047",
+      "query": "What did I order through this shop in March?",
+      "gold_tool_id": "order_history",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0048",
+      "query": "Reprint the lost gift card itself with a new scannable code.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0049",
+      "query": "The card payment for order PT27 was declined. Please retry it now that funds are available.",
+      "gold_tool_id": "retry_payment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0050",
+      "query": "Use customer@example.com as the email address for my store account.",
+      "gold_tool_id": "update_account_email",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0051",
+      "query": "Is the cover on the Luna sofa made from leather or fabric?",
+      "gold_tool_id": "product_details",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0052",
+      "query": "Exchange 1000 points from my membership for the store voucher.",
+      "gold_tool_id": "redeem_loyalty_points",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0053",
+      "query": "Reserve one walnut E72 shelf in stock for me while I decide.",
+      "gold_tool_id": "reserve_inventory",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0054",
+      "query": "My order is unfulfilled and still editable. Add the SAVE7 promo code to it.",
+      "gold_tool_id": "apply_order_coupon",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0055",
+      "query": "Give me a list of orders placed by this account in 2024.",
+      "gold_tool_id": "order_history",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0056",
+      "query": "Change which card is the default for all future checkouts.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0057",
+      "query": "Unlink the stored wallet payment method I no longer use.",
+      "gold_tool_id": "remove_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0058",
+      "query": "Delete the payment card ending in 2990 from my customer profile.",
+      "gold_tool_id": "remove_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0059",
+      "query": "My return was accepted and I need the mailing label for the box.",
+      "gold_tool_id": "create_return_label",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0060",
+      "query": "Was the cancellation request for Y3 accepted?",
+      "gold_tool_id": "cancel_order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0061",
+      "query": "Give me the wholesale price from your supplier for the teak table.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0062",
+      "query": "I already filed for reimbursement. What stage is my claim at?",
+      "gold_tool_id": "refund_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0063",
+      "query": "Order SD06 has not been fulfilled, and it contains two blankets on one line. Reduce that line to a single blanket.",
+      "gold_tool_id": "change_order_quantity",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0064",
+      "query": "The 256 GB white phone is currently sold out. Send me an alert when it is back.",
+      "gold_tool_id": "subscribe_restock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0065",
+      "query": "Generate a shipping label so I can post back the kettle under authorization RA67.",
+      "gold_tool_id": "create_return_label",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0066",
+      "query": "What cotton bath towels does the store carry in blue?",
+      "gold_tool_id": "search_products",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0067",
+      "query": "Provide on-site assembly for the bookcase after it is delivered.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0068",
+      "query": "I need a receipt as proof that card charge PAY-90 was received.",
+      "gold_tool_id": "download_payment_receipt",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0069",
+      "query": "Opt me in to the store's weekly marketing newsletter again.",
+      "gold_tool_id": "update_marketing_preferences",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0070",
+      "query": "Show the payment options stored on my customer profile.",
+      "gold_tool_id": "list_payment_methods",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0071",
+      "query": "I've moved to Sample Address 4. Update the address book default on my profile.",
+      "gold_tool_id": "change_account_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0072",
+      "query": "Pull up my account's past purchases from before I moved.",
+      "gold_tool_id": "order_history",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0073",
+      "query": "Move order CD14 to standard delivery while it is still in the warehouse.",
+      "gold_tool_id": "change_shipping_speed",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0074",
+      "query": "I decided to keep the mug. Close the outstanding reimbursement claim without paying it.",
+      "gold_tool_id": "withdraw_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0075",
+      "query": "I closed that credit card. Drop its saved payment entry from the account.",
+      "gold_tool_id": "remove_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0076",
+      "query": "The carrier marked package J41 delivered to a safe place. Show me the delivery photo so I can recognize the spot.",
+      "gold_tool_id": "proof_of_delivery",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0077",
+      "query": "Book a second attempt tomorrow for the parcel the courier couldn't hand over today.",
+      "gold_tool_id": "schedule_redelivery",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0078",
+      "query": "I used my old flat on order GS54. Redirect that unshipped purchase to Sample Address 5.",
+      "gold_tool_id": "change_order_shipping_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0079",
+      "query": "Is my card ending 4321 among the methods stored in this account?",
+      "gold_tool_id": "list_payment_methods",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0080",
+      "query": "Turn off SMS offers from the shop on my account.",
+      "gold_tool_id": "update_marketing_preferences",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0081",
+      "query": "Move the scheduled arrival date to my birthday. No delivery attempt has been made.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0082",
+      "query": "Send me the merchant invoice file tied to order BU60.",
+      "gold_tool_id": "download_invoice",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0083",
+      "query": "I can't remember my password. Initiate a reset for my store login.",
+      "gold_tool_id": "request_password_reset",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0084",
+      "query": "Can the shop accept my trainers as a return 35 days after arrival?",
+      "gold_tool_id": "check_return_eligibility",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0085",
+      "query": "Check current inventory for the red 256 GB version, without holding one.",
+      "gold_tool_id": "check_product_stock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0086",
+      "query": "Generate a letter confirming my employment and salary this year.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0087",
+      "query": "Will parcel TW08 arrive by Thursday according to the current estimate?",
+      "gold_tool_id": "shipment_eta",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0088",
+      "query": "Please fix the destination postal code for order AA02 before dispatch.",
+      "gold_tool_id": "change_order_shipping_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0089",
+      "query": "Let me split an outstanding order payment equally between three separate credit cards.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0090",
+      "query": "Set my profile's saved delivery address to Sample Address 6 from now on.",
+      "gold_tool_id": "change_account_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0091",
+      "query": "Put voucher code HAT15 on the editable purchase I just placed.",
+      "gold_tool_id": "apply_order_coupon",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0092",
+      "query": "Put two size-9 hiking boots aside temporarily so they are available when I check out.",
+      "gold_tool_id": "reserve_inventory",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0093",
+      "query": "The tracking page for my incoming purchase mentioned a sorting centre. Tell me the parcel's current location.",
+      "gold_tool_id": "track_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0094",
+      "query": "What stage is web order HJ18 at in the store's workflow?",
+      "gold_tool_id": "order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0095",
+      "query": "I opened the packaging on this headset. Is it eligible to send back?",
+      "gold_tool_id": "check_return_eligibility",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0096",
+      "query": "Has the carrier delivered my returned shoes to the store's warehouse?",
+      "gold_tool_id": "track_return_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0097",
+      "query": "Create a refund request for the duplicate amount charged on my purchase.",
+      "gold_tool_id": "request_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0098",
+      "query": "Change the shipping tier of my not-yet-sent book order to next-day.",
+      "gold_tool_id": "change_shipping_speed",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0099",
+      "query": "Pause my recurring monthly delivery subscription for two months.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0100",
+      "query": "I need the price charged for each line item on purchase X30.",
+      "gold_tool_id": "order_details",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0101",
+      "query": "Sign me up for an email when the navy jacket in XL is replenished.",
+      "gold_tool_id": "subscribe_restock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0102",
+      "query": "Use coupon BLUE5 on order PQ46 while it's still editable.",
+      "gold_tool_id": "apply_order_coupon",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0103",
+      "query": "I want to exchange my delivered size-small jacket directly for a large.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0104",
+      "query": "Check whether the card charge for my boot order settled or is pending.",
+      "gold_tool_id": "payment_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0105",
+      "query": "Write a product review under my account for the lamp I bought.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0106",
+      "query": "The tracking status says delivered. I need the recipient signature on file.",
+      "gold_tool_id": "proof_of_delivery",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0107",
+      "query": "The contact email on my first order is wrong. Update only that order's email address.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0108",
+      "query": "I'm locked out of my store account. Send a password-reset link to the contact already registered on it.",
+      "gold_tool_id": "request_password_reset",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0109",
+      "query": "The order for my desk is awaiting fulfillment. I want to stop the complete purchase.",
+      "gold_tool_id": "cancel_order",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0110",
+      "query": "Register another card for future checkouts on this account.",
+      "gold_tool_id": "add_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0111",
+      "query": "Tell me the number of points remaining since my last redemption.",
+      "gold_tool_id": "loyalty_points_balance",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0112",
+      "query": "Link a new payment card to my account without deleting the old one.",
+      "gold_tool_id": "add_payment_method",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0113",
+      "query": "Set the login email on my profile to customer@example.com.",
+      "gold_tool_id": "update_account_email",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0114",
+      "query": "Get the quoted courier fee for my cart if I ship it to postal code EXAMPLE-000.",
+      "gold_tool_id": "get_shipping_quote",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0115",
+      "query": "Send a photographer to take pictures of the items in my cart.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "unsupported",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0116",
+      "query": "Where can I get a VAT invoice for purchase I80?",
+      "gold_tool_id": "download_invoice",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0117",
+      "query": "Has fulfillment started for my purchase from breakfast?",
+      "gold_tool_id": "order_status",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0118",
+      "query": "Set up another attempt for shipment XB67 after the driver found nobody home.",
+      "gold_tool_id": "schedule_redelivery",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0119",
+      "query": "Show the amount available on store gift card GC44 before I use it for the first time.",
+      "gold_tool_id": "gift_card_balance",
+      "is_supported": true,
+      "difficulty": "easy",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1; care-route-phase4-ai-label-audit-v2",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "test_0120",
+      "query": "My bank has unblocked the card. Run the failed charge on order QR77 again.",
+      "gold_tool_id": "retry_payment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-phase2-ai-authored-draft-v1",
+      "human_reviewed": false,
+      "cohort": "official_test"
+    },
+    {
+      "id": "near_miss_18_unsupported",
+      "query": "Find a waterproof stereo under 100 dollars in the inventory of every independent seller in my town.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_18",
+      "axis": "entity",
+      "near_miss_tool": "search_products"
+    },
+    {
+      "id": "near_miss_17_supported",
+      "query": "I have tracking code CA47 for my outbound parcel from your shop. Where has the carrier scanned it most recently?",
+      "gold_tool_id": "track_shipment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_17",
+      "axis": "entity",
+      "near_miss_tool": "track_shipment"
+    },
+    {
+      "id": "near_miss_04_supported",
+      "query": "The return portal marks case LO81 approved. Please generate its mailing label.",
+      "gold_tool_id": "create_return_label",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_04",
+      "axis": "lifecycle",
+      "near_miss_tool": "create_return_label"
+    },
+    {
+      "id": "near_miss_09_supported",
+      "query": "For parcel ZR80, can you check whether the current estimate is Friday morning?",
+      "gold_tool_id": "shipment_eta",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_09",
+      "axis": "operation",
+      "near_miss_tool": "shipment_eta"
+    },
+    {
+      "id": "near_miss_09_unsupported",
+      "query": "For parcel ZR80, can you guarantee the parcel will be delivered Friday morning?",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_09",
+      "axis": "operation",
+      "near_miss_tool": "shipment_eta"
+    },
+    {
+      "id": "near_miss_02_supported",
+      "query": "Please cancel the entire beanbag order HG21. The warehouse has yet to fulfill it.",
+      "gold_tool_id": "cancel_order",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_02",
+      "axis": "lifecycle",
+      "near_miss_tool": "cancel_order"
+    },
+    {
+      "id": "near_miss_06_supported",
+      "query": "Parcel SR63 could not be handed over on the first visit. Book a fresh delivery slot for Friday afternoon.",
+      "gold_tool_id": "schedule_redelivery",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_06",
+      "axis": "lifecycle",
+      "near_miss_tool": "schedule_redelivery"
+    },
+    {
+      "id": "near_miss_08_unsupported",
+      "query": "Please void and replace the tax invoice for order RT550.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_08",
+      "axis": "operation",
+      "near_miss_tool": "download_invoice"
+    },
+    {
+      "id": "near_miss_22_supported",
+      "query": "Use 800 of my store reward points to claim a store credit voucher.",
+      "gold_tool_id": "redeem_loyalty_points",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_22",
+      "axis": "scope",
+      "near_miss_tool": "redeem_loyalty_points"
+    },
+    {
+      "id": "near_miss_23_unsupported",
+      "query": "Send me a completed-payment receipt for transaction CT708, which is still pending at the bank.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_23",
+      "axis": "scope",
+      "near_miss_tool": "download_payment_receipt"
+    },
+    {
+      "id": "near_miss_05_supported",
+      "query": "Ticket BF22 says the refund is awaiting a decision. Stop that refund, please.",
+      "gold_tool_id": "withdraw_refund",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_05",
+      "axis": "lifecycle",
+      "near_miss_tool": "withdraw_refund"
+    },
+    {
+      "id": "near_miss_06_unsupported",
+      "query": "Parcel SR63 is booked for its first visit tomorrow. Book a fresh delivery slot for Friday afternoon.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_06",
+      "axis": "lifecycle",
+      "near_miss_tool": "schedule_redelivery"
+    },
+    {
+      "id": "near_miss_19_unsupported",
+      "query": "I've forgotten my store password. Send the reset link to my friend's email, which has never been linked to my account.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_19",
+      "axis": "scope",
+      "near_miss_tool": "request_password_reset"
+    },
+    {
+      "id": "near_miss_12_unsupported",
+      "query": "The maroon XL beanie sold out. When it comes back, please buy one automatically for me.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_12",
+      "axis": "operation",
+      "near_miss_tool": "subscribe_restock"
+    },
+    {
+      "id": "near_miss_11_supported",
+      "query": "For store gift card GB74, I want to see its available credit.",
+      "gold_tool_id": "gift_card_balance",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_11",
+      "axis": "operation",
+      "near_miss_tool": "gift_card_balance"
+    },
+    {
+      "id": "near_miss_16_supported",
+      "query": "Make Sample Address 7 the default address in my store profile for future orders.",
+      "gold_tool_id": "change_account_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_16",
+      "axis": "entity",
+      "near_miss_tool": "change_account_address"
+    },
+    {
+      "id": "near_miss_03_supported",
+      "query": "The first payment for order T208 was declined by my card issuer. Run the same charge again now.",
+      "gold_tool_id": "retry_payment",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_03",
+      "axis": "lifecycle",
+      "near_miss_tool": "retry_payment"
+    },
+    {
+      "id": "near_miss_16_unsupported",
+      "query": "Make Sample Address 7 the default address on file with the bank that issued my card.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_16",
+      "axis": "entity",
+      "near_miss_tool": "change_account_address"
+    },
+    {
+      "id": "near_miss_20_unsupported",
+      "query": "Please set aside one copper kettle for this afternoon. Your inventory shows zero units available.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_20",
+      "axis": "scope",
+      "near_miss_tool": "reserve_inventory"
+    },
+    {
+      "id": "near_miss_14_supported",
+      "query": "Switch the email address used by my store sign-in account to this new one.",
+      "gold_tool_id": "update_account_email",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_14",
+      "axis": "entity",
+      "near_miss_tool": "update_account_email"
+    },
+    {
+      "id": "near_miss_23_supported",
+      "query": "Send me a completed-payment receipt for transaction CT708, which is shown as settled.",
+      "gold_tool_id": "download_payment_receipt",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_23",
+      "axis": "scope",
+      "near_miss_tool": "download_payment_receipt"
+    },
+    {
+      "id": "near_miss_01_unsupported",
+      "query": "Order Q712 is already in the carrier's van. Please send it to Sample Address 8 instead.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_01",
+      "axis": "lifecycle",
+      "near_miss_tool": "change_order_shipping_address"
+    },
+    {
+      "id": "near_miss_08_supported",
+      "query": "Please send me a copy of the tax invoice for order RT550.",
+      "gold_tool_id": "download_invoice",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_08",
+      "axis": "operation",
+      "near_miss_tool": "download_invoice"
+    },
+    {
+      "id": "near_miss_15_supported",
+      "query": "Pull up my purchase history for the last quarter from this store account.",
+      "gold_tool_id": "order_history",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "orders",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_15",
+      "axis": "entity",
+      "near_miss_tool": "order_history"
+    },
+    {
+      "id": "near_miss_14_unsupported",
+      "query": "Switch the email address used by the dispatch notifications for a single existing order to this new one.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_14",
+      "axis": "entity",
+      "near_miss_tool": "update_account_email"
+    },
+    {
+      "id": "near_miss_04_unsupported",
+      "query": "The return portal marks case LO81 awaiting a decision. Please generate its mailing label.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_04",
+      "axis": "lifecycle",
+      "near_miss_tool": "create_return_label"
+    },
+    {
+      "id": "near_miss_05_unsupported",
+      "query": "Ticket BF22 says the refund was paid out last week. Stop that refund, please.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_05",
+      "axis": "lifecycle",
+      "near_miss_tool": "withdraw_refund"
+    },
+    {
+      "id": "near_miss_20_supported",
+      "query": "Please set aside one copper kettle for this afternoon. Your inventory shows one unit available.",
+      "gold_tool_id": "reserve_inventory",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_20",
+      "axis": "scope",
+      "near_miss_tool": "reserve_inventory"
+    },
+    {
+      "id": "near_miss_10_unsupported",
+      "query": "For the toaster I purchased, please override the standard return policy so it qualifies.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_10",
+      "axis": "operation",
+      "near_miss_tool": "check_return_eligibility"
+    },
+    {
+      "id": "near_miss_13_unsupported",
+      "query": "Can you list the cards I've saved in my bank's own mobile wallet?",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_13",
+      "axis": "entity",
+      "near_miss_tool": "list_payment_methods"
+    },
+    {
+      "id": "near_miss_02_unsupported",
+      "query": "Please cancel the entire beanbag order HG21. The warehouse has finished fulfilling it.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_02",
+      "axis": "lifecycle",
+      "near_miss_tool": "cancel_order"
+    },
+    {
+      "id": "near_miss_15_unsupported",
+      "query": "Pull up my purchase history for the last quarter from the separate marketplace where I bought the chair.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_15",
+      "axis": "entity",
+      "near_miss_tool": "order_history"
+    },
+    {
+      "id": "near_miss_01_supported",
+      "query": "Order Q712 is still at the warehouse and has not shipped. Please send it to Sample Address 8 instead.",
+      "gold_tool_id": "change_order_shipping_address",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_01",
+      "axis": "lifecycle",
+      "near_miss_tool": "change_order_shipping_address"
+    },
+    {
+      "id": "near_miss_10_supported",
+      "query": "For the toaster I purchased, please check whether it qualifies under the standard return policy.",
+      "gold_tool_id": "check_return_eligibility",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "refunds",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_10",
+      "axis": "operation",
+      "near_miss_tool": "check_return_eligibility"
+    },
+    {
+      "id": "near_miss_13_supported",
+      "query": "Can you list the cards I've saved in my store account's wallet?",
+      "gold_tool_id": "list_payment_methods",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "payments",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_13",
+      "axis": "entity",
+      "near_miss_tool": "list_payment_methods"
+    },
+    {
+      "id": "near_miss_21_supported",
+      "query": "I need a new shipping cost estimate to postcode EXAMPLE-000 for a basket I am still putting together before checkout.",
+      "gold_tool_id": "get_shipping_quote",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_21",
+      "axis": "scope",
+      "near_miss_tool": "get_shipping_quote"
+    },
+    {
+      "id": "near_miss_22_unsupported",
+      "query": "Use 800 of my store reward points to credit my airline frequent-flyer account.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_22",
+      "axis": "scope",
+      "near_miss_tool": "redeem_loyalty_points"
+    },
+    {
+      "id": "near_miss_07_unsupported",
+      "query": "The blender ZB-41 has a listing in your catalog. Can you tell me its supplier acquisition cost per unit?",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_07",
+      "axis": "operation",
+      "near_miss_tool": "product_details"
+    },
+    {
+      "id": "near_miss_12_supported",
+      "query": "The maroon XL beanie sold out. When it comes back, please send me a restock alert.",
+      "gold_tool_id": "subscribe_restock",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_12",
+      "axis": "operation",
+      "near_miss_tool": "subscribe_restock"
+    },
+    {
+      "id": "near_miss_18_supported",
+      "query": "Find a waterproof stereo under 100 dollars in your shop's current catalog.",
+      "gold_tool_id": "search_products",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_18",
+      "axis": "entity",
+      "near_miss_tool": "search_products"
+    },
+    {
+      "id": "near_miss_03_unsupported",
+      "query": "The first payment for order T208 is still under review by my card issuer. Run the same charge again now.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_03",
+      "axis": "lifecycle",
+      "near_miss_tool": "retry_payment"
+    },
+    {
+      "id": "near_miss_24_supported",
+      "query": "Change the delivery service to overnight for the order I placed this morning that is still in the warehouse.",
+      "gold_tool_id": "change_shipping_speed",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "shipping",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_24",
+      "axis": "scope",
+      "near_miss_tool": "change_shipping_speed"
+    },
+    {
+      "id": "near_miss_07_supported",
+      "query": "The blender ZB-41 has a listing in your catalog. Can you tell me its motor power in watts?",
+      "gold_tool_id": "product_details",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "products",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_07",
+      "axis": "operation",
+      "near_miss_tool": "product_details"
+    },
+    {
+      "id": "near_miss_17_unsupported",
+      "query": "I have tracking code CA47 for a suitcase I checked in with my airline. Where has the carrier scanned it most recently?",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_17",
+      "axis": "entity",
+      "near_miss_tool": "track_shipment"
+    },
+    {
+      "id": "near_miss_11_unsupported",
+      "query": "For store gift card GB74, I want to refill its available credit.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_11",
+      "axis": "operation",
+      "near_miss_tool": "gift_card_balance"
+    },
+    {
+      "id": "near_miss_24_unsupported",
+      "query": "Change the delivery service to overnight for the basket I have not checked out yet.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_24",
+      "axis": "scope",
+      "near_miss_tool": "change_shipping_speed"
+    },
+    {
+      "id": "near_miss_21_unsupported",
+      "query": "I need a new shipping cost estimate to postcode EXAMPLE-000 for an order I have already placed and paid for.",
+      "gold_tool_id": null,
+      "is_supported": false,
+      "difficulty": "confusable",
+      "gold_category": null,
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_21",
+      "axis": "scope",
+      "near_miss_tool": "get_shipping_quote"
+    },
+    {
+      "id": "near_miss_19_supported",
+      "query": "I've forgotten my store password. Send the reset link to the email already registered on my account.",
+      "gold_tool_id": "request_password_reset",
+      "is_supported": true,
+      "difficulty": "confusable",
+      "gold_category": "accounts",
+      "single_intent": true,
+      "ambiguity_note": null,
+      "provenance": "care-route-xj09-no-tool-near-miss-v1",
+      "human_reviewed": false,
+      "cohort": "supplemental_diagnostic",
+      "pair_id": "near_miss_19",
+      "axis": "scope",
+      "near_miss_tool": "request_password_reset"
+    }
+  ],
+  "provenance": {
+    "original_frozen_benchmark": "care-route-xj09-v1",
+    "original_manifest_sha256": "b65f47f431e240ad0a76e2e5d66f8153aa375599ec4e6f0fddb97e51222e736c",
+    "original_snapshot_hashes": {
+      "tools.json": "07a7cd1487c04ce2f2313f4818483a35a3ec3b9bd7ad653a18eeb2c3bbd71260",
+      "tool_groups.json": "b91c2b4b23499973538a01be5d94edb46d804b87a79a68106ed4d5c0277385d0",
+      "dev_queries.json": "0e2c5166b24fa7cc72fa96ebec0a7b330f4a11dd679db1f72d6b0114dae1ed34",
+      "test_queries.json": "f41c20a28c85be890c841952e4d950ff60539795a4fd96caa6f8171ebab688f0",
+      "label_review.json": "18f649412a20b47478ddcd0940ec4f1bd544a351b5c06bb690b5a947f08a051c"
+    },
+    "original_benchmark_approval": {
+      "role": "benchmark_owner",
+      "statement": "The project owner approved the original benchmark for evaluation."
+    },
+    "original_review_provenance": "Phase 4 AI semantic audit followed by benchmark-owner approval of these exact snapshots.",
+    "original_audit_status": "PENDING_HUMAN_REVIEW",
+    "supplemental_source_sha256": "14507747ae771e97b675dba537ce27568700b23644fc73ab79d42841fce80b20",
+    "release": {
+      "status": "sanitized_copy",
+      "notes": "Example contact details were normalized for this release. IDs, labels, tool definitions and splits were preserved.",
+      "original_benchmark_sha256": "91eb595d838ff4b9fb8608672abdbaba3934a15d1d1aab96f51843bdb3e6462b",
+      "edited_query_texts": 15
+    }
+  }
+}

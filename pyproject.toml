@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "care-route"
+version = "0.1.0"
+description = "XJ09 CARE-Route dataset validation and tool retrieval baselines"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+dense = ["numpy==2.2.6", "onnxruntime==1.23.2", "tokenizers==0.22.2"]
+evaluation = ["PyYAML>=6,<7"]
+plots = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+care-route = "care_route.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

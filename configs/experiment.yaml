@@ -1,0 +1,41 @@
+# Pinned configuration for the combined evaluation.
+status: FROZEN
+seed: 5701
+data:
+  path: data/benchmark_v1.json
+  sha256: 2c6174226295943c26c4451077d96fdab4af2b245665e8a544abe58c24ede325
+k_values: [3, 5]
+selector:
+  backend: deepseek
+  model_name: deepseek-flash
+  model_version: DeepSeek-V4.1-Flash-1017
+  prompt_version: tool-selection-json-v1
+  applicability_prompt_version: tool-selection-applicability-json-v1
+  temperature: 0
+  thinking: disabled
+  max_tokens: 64
+  response_format: json_object
+  endpoint: https://api.deepseek.com/chat/completions
+candidate_tokenizer:
+  repository: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  revision: 1bae0e1088993b9b82de08f59de5be5a34e42170
+  path: .cache/deepseek-tokenizer/tokenizer.json
+  sha256: c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b
+embedding:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  directory: .cache/minilm-1110a24
+  weights_sha256: 4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474
+  tokenizer_sha256: be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037
+routing:
+  prototype: normalized_mean_of_unit_tool_embeddings
+  category_tie_break: category_id
+  insufficient_category_policy: global
+  threshold_grid: [0.00, 0.03, 0.06, 0.10, 0.15]
+  selected_dev_tau: 0.10
+  dev_tuning_objective: maximize_supported_hits_across_k_then_minimize_fallbacks_then_tau
+evaluation:
+  methods: [b0, b1, b2, m1, m2, m3, b2-enriched]
+  max_new_api_attempts: 2184
+  workers: 24
+  max_attempts_per_prompt_per_session: 2
