@@ -1,10 +1,10 @@
-# PROJECT_SPEC — CARE-Route (XJ09)
+# PROJECT_SPEC — CARE-Route
 
 The original specification below describes the benchmark and its original file layout. The runnable project stores the catalog and both query splits in `data/benchmark_v1.json`. See `README.md` for current commands.
 
 ## A. Background and goal
 
-Original course topic: **XJ09 — Tool Retrieval: Improving Selection Accuracy through Category Routing and Description Disambiguation** (Xie Jingjing; Agent / tool routing; PDF page 8).
+Original course topic: **Tool Retrieval: Improving Selection Accuracy through Category Routing and Description Disambiguation** (Xie Jingjing; Agent / tool routing; PDF page 8).
 
 **Goal:** Given a natural-language query and a set of tools that may be semantically similar, return the correct tool ID, or `NONE` when no tool can perform the requested action. Evaluate retrieval errors separately from the final LLM selection errors.
 

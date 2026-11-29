@@ -15,7 +15,7 @@ from care_route.schemas import Query, Record, SchemaError, Tool, ToolGroup
 
 T = TypeVar("T", bound=Record)
 DATA_FILE = Path("data/benchmark_v1.json")
-COMBINED_SUITE = "care-route-xj09-combined-v1"
+COMBINED_SUITE = "care-route-combined-v1"
 COMBINED_TEST_COUNTS = (168, 44)
 QUERY_PROVENANCE_FIELDS = {"cohort", "pair_id", "axis", "near_miss_tool"}
 

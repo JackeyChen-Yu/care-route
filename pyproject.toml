@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "care-route"
 version = "0.1.0"
-description = "XJ09 CARE-Route dataset validation and tool retrieval baselines"
+description = "CARE-Route dataset validation and tool retrieval baselines"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

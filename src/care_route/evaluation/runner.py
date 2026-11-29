@@ -12,7 +12,7 @@ from pathlib import Path
 import sqlite3
 from time import monotonic
 
-from care_route.data_validation import parse_json
+from care_route.data_validation import COMBINED_SUITE, parse_json
 from care_route.evaluation.config import load_config, load_evaluation_data
 from care_route.evaluation.metrics import summarize, write_csv, write_errors, write_token_usage
 from care_route.pipeline import ENRICHED_METHODS, THRESHOLD_METHODS, digest, prepare_run, selected_record
@@ -157,7 +157,7 @@ def _publish(checkpoint: sqlite3.Connection, rows: list[tuple[dict, str]], direc
             )
             annotation = queries[row["query_id"]]
             record.update(cohort=annotation.get("cohort"), response_source="combined_live" if key in attempts else "cached",
-                          evaluation_suite="care-route-xj09-combined-v1")
+                          evaluation_suite=COMBINED_SUITE)
             file.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
             seen.add(key)
     temporary.replace(path)

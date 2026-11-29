@@ -2,7 +2,7 @@
 
 **Confidence-aware tool retrieval for LLM agents**
 
-Given an e-commerce request and a catalog of 40 tools, CARE-Route selects a single tool ID or returns `NONE` when no tool applies. The XJ09 experiment tests whether category routing, global fallback, and explicit applicability notes improve that decision.
+Given an e-commerce request and a catalog of 40 tools, CARE-Route selects a single tool ID or returns `NONE` when no tool applies. The experiment tests whether category routing, global fallback, and explicit applicability notes improve that decision.
 
 [Benchmark](data/benchmark_v1.json) · [Evaluation report](reports/PHASE5_REPORT.md) · [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) · [Project specification](docs/PROJECT_SPEC.md)
 

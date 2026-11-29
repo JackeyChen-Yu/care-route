@@ -20,7 +20,7 @@ def test_combined_data_has_the_full_catalog_and_expected_counts():
     tools, queries, data, annotations = load_evaluation_data(config_for(DATA), DATA.parent)
     assert len(tools) == 40 and len(queries) == len(annotations) == 168
     assert sum(not query.is_supported for query in queries) == 44
-    assert data["suite"] == "care-route-xj09-combined-v1"
+    assert data["suite"] == "care-route-combined-v1"
 
 
 def test_evaluation_rejects_structurally_valid_changes(tmp_path):

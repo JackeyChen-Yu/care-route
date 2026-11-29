@@ -1,6 +1,6 @@
-# CARE-Route / XJ09 — Instructions for a Coding Agent
+# CARE-Route — Instructions for a Coding Agent
 
-> **START HERE.** This repository implements the XJ09 course project, "Tool Retrieval: Improving Selection Accuracy through Category Routing and Description Disambiguation." The proposed extension is **CARE-Route: Confidence-Aware and Reliable Tool Routing for LLM Agents**.
+> **START HERE.** This repository implements the course project, "Tool Retrieval: Improving Selection Accuracy through Category Routing and Description Disambiguation." The proposed extension is **CARE-Route: Confidence-Aware and Reliable Tool Routing for LLM Agents**.
 >
 > The completed project uses the combined data file and unified CLI documented in README.md. Preserve its labeled development/evaluation distinction and its archived aggregate results.
 
@@ -28,7 +28,7 @@ Keep the professor's original requirements separate from the student's proposed 
 
 ## 3. Source of truth and priority
 
-1. Original project specification from `Project_Topics.pdf`, XJ09, page 8 (if copied into the workspace): professor requirements.
+1. Original project specification from `Project_Topics.pdf`, page 8 (if copied into the workspace): professor requirements.
 2. `docs/PROJECT_SPEC.md`: scoped research question, baselines and extensions.
 3. `docs/EVALUATION_PROTOCOL.md`: dataset/metric definitions and experimental controls.
 

@@ -3,7 +3,7 @@ status: FROZEN
 seed: 5701
 data:
   path: data/benchmark_v1.json
-  sha256: 2c6174226295943c26c4451077d96fdab4af2b245665e8a544abe58c24ede325
+  sha256: 59e55b2fb2f0a91cc32348760412af1f1360335aa7ef1d656e6221c224f2fd6a
 k_values: [3, 5]
 selector:
   backend: deepseek

@@ -2,7 +2,7 @@
 
 ## Combined Evaluation
 
-The combined evaluation uses 168 requests, with 124 supported and 44
+The CARE-Route benchmark uses 168 evaluation requests, with 124 supported and 44
 unsupported. It includes the frozen 120-query benchmark and 24 pairs that
 change one applicability condition per request. The pairs were developed after
 the first experiment had exposed a ceiling on no-tool recall. The same 13
